@@ -247,7 +247,7 @@ if (requireNamespace("cartogram", quietly = TRUE)) {
   pop23 <- wdi %>% filter(year == 2023) %>% select(code = iso3, pop)
   dd <- world_nA %>% st_transform(crs_ee) %>% left_join(pop23, by = setNames("code", best_key)) %>%
     filter(!is.na(pop), pop > 0)
-  dor <- cartogram::cartogram_dorling(dd, weight = "pop", k = 0.4)
+  dor <- cartogram::cartogram_dorling(dd, weight = "pop", k = 5)   # k = circle size; raise it for bigger circles, lower it for smaller ones
   p_dor <- ggplot() + rem_layers(dor %>% filter(!is.na(remit)), lw = 0.2)
   p_dor <- add_nodata(p_dor, dor %>% filter(is.na(remit))) +
     labs(title = "Dorling cartogram: personal remittances received (% of GDP), 2023\nSource: World Bank, World Development Indicators; population: WDI",
