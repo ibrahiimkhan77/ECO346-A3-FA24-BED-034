@@ -19,7 +19,7 @@
     }
   ]]></style>
 </defs>
-<rect width='100%' height='100%' style='stroke: none; fill: none;'/>
+<rect width='100%' height='100%' style='stroke: none; fill: #FFFFFF;'/>
 <defs>
   <clipPath id='cpMC4wMHw2NDguMDB8MC4wMHw0MDMuMjA='>
     <rect x='0.00' y='0.00' width='648.00' height='403.20' />
@@ -33,7 +33,7 @@
   </clipPath>
 </defs>
 <g clip-path='url(#cpMC4wMHw2NDguMDB8MS44MXw0MDEuMzk=)'>
-<rect x='0.00' y='1.81' width='648.00' height='399.59' style='stroke-width: 0.00; stroke: none;' />
+<rect x='0.00' y='1.81' width='648.00' height='399.59' style='stroke-width: 0.00; stroke: none; fill: #FFFFFF;' />
 </g>
 <g clip-path='url(#cpMC4wMHw2NDguMDB8MC4wMHw0MDMuMjA=)'>
 </g>
