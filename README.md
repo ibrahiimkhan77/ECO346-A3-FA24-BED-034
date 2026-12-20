@@ -1,8 +1,7 @@
 # ECO346 Assignment 3, Section B: Remittances, projections and change
 
-#Ibrahim Khan Asif
 
-Registration number: FA24-BED-034. Focus country: Switzerland (row 34 of countries.csv).
+Name: Ibrahim Khan Asif. Registration number: FA24-BED-034. Focus country: Switzerland (row 34 of countries.csv).
 Language: R. Packages: sf, dplyr, tidyr, readr, stringr, ggplot2, patchwork, svglite, cartogram.
 Code: `code/analysis.R`. Figures: `figures/` (SVG). Every file is read straight from the course repository inside the script.
 
@@ -37,7 +36,7 @@ One unit can be recovered by recoding its key: **Kosovo**. Natural Earth gives i
 
 Why ISO_A3 misses two large countries, and why many units still have no value:
 
-> ISO_A3 holds the placeholder -99 for France and Norway, so they cannot match any World Bank code; ISO_A3_EH holds their real codes. Of the 33 units still without a value, 7 have no World Bank row at all (for example Taiwan, Western Sahara, Antarctica) and 26 have a row but no 2023 figure (for example Iran, Vietnam, Cuba). Separately, 47 small World Bank economies have no unit on the 1:110m map.
+> ISO_A3 has the placeholder -99 for France and Norway, so they match no World Bank code; ISO_A3_EH has their real codes. Of the 33 units still without a value, 7 have no World Bank row (e.g. Taiwan, Antarctica) and 26 have a row but no 2023 figure (e.g. Iran, Cuba). Also, 47 small World Bank economies have no unit on the 1:110m map.
 
 ### 1.4 Focus country
 
@@ -71,7 +70,7 @@ Equal Earth projection (EPSG:8857), Antarctica left out, sequential yellow-green
 
 ### 2.3 Which projection should a choropleth use?
 
-> A choropleth shades each area by a value, so the size of an area is part of the message and must be true. Web Mercator stretches land far from the equator: Europe gets 31.1% of the area and Africa only 10.2%, while in Equal Earth they get 17.1% and 22.2%. Africa is really about 1.3 times Europe, but Mercator draws it at about a third of Europe's size. A choropleth should use an equal-area projection such as Equal Earth.
+> A choropleth shades areas by value, so area size must be true. Web Mercator stretches land far from the equator: Europe gets 31.1% of the area and Africa only 10.2%, against 17.1% and 22.2% in Equal Earth. Africa is really about 1.3 times Europe, but Mercator draws it at a third of Europe's size. Use an equal-area projection such as Equal Earth.
 
 ---
 
@@ -93,7 +92,7 @@ Equal Earth projection, Antarctica left out. Diverging red-blue palette with the
 
 ### 3.3 Why the midpoint must be zero
 
-> Zero is the only value that means no change, so it must sit at the neutral colour: red then means a fall and blue a rise. Any other midpoint would show countries with no change as gains or losses. If the two sides have different lengths, a rise and a fall of the same size get different colour strength, so one direction looks bigger than the other and the map misleads.
+> Zero is the only value meaning no change, so it must be the neutral colour: red is a fall, blue a rise. Another midpoint would colour no-change countries as gains or losses. If the two sides differ in length, equal rises and falls get different colour strength, so one direction looks bigger and the map misleads.
 
 ---
 
@@ -105,6 +104,6 @@ Each country is a circle sized by its 2023 population (cartogram::cartogram_dorl
 
 What it shows that the Question 1 map hides:
 
-> Circle area shows population, so countries count by people, not land. India and China are the two biggest circles, but China is pale (0.1% of GDP) while India is not (3.4%). Countries with remittances of 5% of GDP or more cover 4% of the area map but hold about 12% of the population; countries under 1% cover 63% of the area but 41% of people. The gray no-data circles hold about 500 million people.
+> Circle area shows population, so countries count by people, not land. India and China are the biggest circles, but China is pale (0.1% of GDP) and India is not (3.4%). Countries at 5% of GDP or more cover 4% of the area map but hold about 12% of people; those under 1% cover 63% of the area but 41% of people. Gray no-data circles hold about 500 million people.
 
 Shares are for the 170 map units (Antarctica excluded) that have a 2023 population in wdi_multi.csv.
