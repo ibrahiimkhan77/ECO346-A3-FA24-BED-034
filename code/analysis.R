@@ -120,7 +120,8 @@ map_theme <- theme_void(base_size = 11) +
         legend.position = "bottom", legend.box = "horizontal",
         legend.key.width = unit(if (use_colourbar) 1.6 else 0.9, "cm"), legend.key.height = unit(0.45, "cm"),
         legend.title = element_text(size = 9), legend.text = element_text(size = 8),
-        plot.margin = margin(6, 6, 6, 6))
+        plot.margin = margin(6, 6, 6, 6),
+        plot.background = element_rect(fill = "white", colour = NA))
 
 add_nodata <- function(p, nd) {
   p + geom_sf(data = nd, aes(colour = no_data_label), fill = "grey85", linewidth = 0.15,
@@ -169,7 +170,7 @@ make_map <- function(sf_obj, proj_label, crs, title_suffix = "") {
 
 # ---- Q1.5 Equal Earth map -----------------------------------------------------------
 p_ee <- make_map(world_nA, "Equal Earth (EPSG:8857)", crs_ee)
-ggsave("figures/q1_remittances_2023_equal_earth.svg", p_ee, width = 9, height = 5.6, device = svglite::svglite)
+ggsave("figures/q1_remittances_2023_equal_earth.svg", p_ee, width = 9, height = 5.6, device = svglite::svglite, bg = "white")
 
 # ---- Q2.1 Continent area shares ------------------------------------------------------
 area_share <- function(crs) {
@@ -191,7 +192,7 @@ p_wm <- make_map(world_nA, "Web Mercator (EPSG:3857)", crs_wm)
 p_ee2 <- make_map(world_nA, "Equal Earth (EPSG:8857)", crs_ee)
 p_both <- (p_wm + p_ee2) + plot_layout(guides = "collect") &
   theme(legend.position = "bottom")
-ggsave("figures/q2_mercator_vs_equal_earth.svg", p_both, width = 14, height = 6, device = svglite::svglite)
+ggsave("figures/q2_mercator_vs_equal_earth.svg", p_both, width = 14, height = 6, device = svglite::svglite, bg = "white")
 
 # ---- Q3.1 Change 2013 -> 2023 --------------------------------------------------------------
 chg <- wb %>% filter(year %in% c(2013, 2023)) %>%
@@ -239,7 +240,7 @@ p_chg <- add_nodata(p_chg, wc %>% filter(is.na(change))) +
   labs(title = "Change in personal remittances received, 2013 to 2023 (percentage points of GDP)\nSource: World Bank, World Development Indicators",
        subtitle = paste("Projection: Equal Earth (EPSG:8857). Antarctica omitted.", chg_note, "Gray = no data."),
        caption = src_note) + map_theme
-ggsave("figures/q3_change_2013_2023_equal_earth.svg", p_chg, width = 9, height = 5.6, device = svglite::svglite)
+ggsave("figures/q3_change_2013_2023_equal_earth.svg", p_chg, width = 9, height = 5.6, device = svglite::svglite, bg = "white")
 
 # ---- Bonus numbers: share of map area versus share of population ------------------------------
 pop23 <- wdi %>% filter(year == 2023) %>% select(code = iso3, pop)
@@ -275,7 +276,7 @@ if (requireNamespace("cartogram", quietly = TRUE)) {
     labs(title = "Dorling cartogram: personal remittances received (% of GDP), 2023\nSource: World Bank, World Development Indicators; population: WDI",
          subtitle = "Circle area proportional to 2023 population. Projection: Equal Earth (EPSG:8857) before circle placement. Gray = no data.",
          caption = paste0(src_note, "; population: WDI (wdi_multi.csv)")) + map_theme
-  ggsave("figures/bonus_dorling_2023.svg", p_dor, width = 9, height = 5.6, device = svglite::svglite)
+  ggsave("figures/bonus_dorling_2023.svg", p_dor, width = 9, height = 5.6, device = svglite::svglite, bg = "white")
   bonus_done <- TRUE
 } else message("Package 'cartogram' not installed: install.packages('cartogram') and re-run for the bonus.")
 
