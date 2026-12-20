@@ -241,6 +241,28 @@ p_chg <- add_nodata(p_chg, wc %>% filter(is.na(change))) +
        caption = src_note) + map_theme
 ggsave("figures/q3_change_2013_2023_equal_earth.svg", p_chg, width = 9, height = 5.6, device = svglite::svglite)
 
+# ---- Bonus numbers: share of map area versus share of population ------------------------------
+pop23 <- wdi %>% filter(year == 2023) %>% select(code = iso3, pop)
+bd <- world_nA %>% st_transform(crs_ee)
+bd$area <- as.numeric(st_area(bd))
+bd <- bd %>% st_drop_geometry() %>%
+  left_join(pop23, by = setNames("code", best_key))
+total_area <- sum(bd$area)
+total_pop  <- sum(bd$pop, na.rm = TRUE)
+share_of <- function(rows) {
+  c(area_pct = round(100 * sum(rows$area) / total_area, 1),
+    pop_pct  = round(100 * sum(rows$pop, na.rm = TRUE) / total_pop, 1))
+}
+cat("\n=== Bonus numbers (percent of map area, percent of population) ===\n")
+cat("units with a 2023 population:", sum(!is.na(bd$pop)), "\n")
+cat("remittances under 1% of GDP:\n");   print(share_of(bd %>% filter(!is.na(remit), remit < 1)))
+cat("remittances 5% of GDP or more:\n"); print(share_of(bd %>% filter(!is.na(remit), remit >= 5)))
+no_data_units <- bd %>% filter(is.na(remit))
+cat("no remittance data:\n"); print(share_of(no_data_units))
+cat("people in units with no data (millions):", round(sum(no_data_units$pop, na.rm = TRUE) / 1e6), "\n")
+cat("largest no-data units by population:\n")
+print(as.data.frame(no_data_units %>% arrange(desc(pop)) %>% select(ADMIN, pop) %>% head(5)))
+
 # ---- Bonus: Dorling cartogram -----------------------------------------------------------------
 bonus_done <- FALSE
 if (requireNamespace("cartogram", quietly = TRUE)) {
